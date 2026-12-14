@@ -1,0 +1,20 @@
+# Пример профиля: слой памяти и права записи.
+# Замени <...> на свои абсолютные пути с прямыми слэшами.
+# Плагин грузится путём к src/index.ts — это не пакет из node_modules.
+- insert:
+  - id: local-memory
+    name: '<путь>/build-clean/src/index.ts'
+    config:
+      # Каталог данных: в нём должны лежать constitution.md и labels.json.
+      dataDir: '<путь>/data'
+      maxAnchors: 5
+      maxRecords: 400
+      maxLongRecords: 1500
+  - id: sandbox-policy
+    name: '@deepseek-ai/dsh-sandbox-policy'
+    config:
+      mode: !!js process.env.DSH_PERMISSION_MODE ?? 'workspace-write'
+      workspaceRoot: !!js process.cwd()
+      # Запись только в каталог данных, а не во весь диск.
+      additionalWritableRoots:
+        - '<путь>/data'

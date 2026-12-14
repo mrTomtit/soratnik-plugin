@@ -1,0 +1,22 @@
+{
+  "name": "soratnik",
+  "version": "0.2.0-prototype",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "description": "Чистая сборка «Соратника» для наблюдений и сравнений: без умолчаний путей, без мёртвого кода, без личных путей в тестах",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "dependencies": {
+    "zod": "^4.6.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.0"
+  },
+  "scripts": {
+    "test": "node tests/ids.test.mjs && node tests/search.test.mjs && node tests/schema.test.mjs && node tests/tools.test.mjs",
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}
